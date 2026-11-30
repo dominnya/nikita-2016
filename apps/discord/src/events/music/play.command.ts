@@ -26,7 +26,7 @@ export default define<'command'>()
       return interaction.reply({ content: `🎶 Бот уже играет в <#${busyChannel}>.`, flags: ['Ephemeral'] });
     }
 
-    await interaction.deferReply();
+    await interaction.deferReply({ flags: ['Ephemeral'] });
 
     const player = await joinChannel({
       guildId: interaction.guildId,

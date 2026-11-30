@@ -12,5 +12,5 @@ export default define<'command'>()
     }
 
     await interaction.player.resume();
-    await interaction.reply('▶️ Продолжаю.');
+    await interaction.reply({ content: '▶️ Продолжаю.', flags: ['Ephemeral'] });
   });

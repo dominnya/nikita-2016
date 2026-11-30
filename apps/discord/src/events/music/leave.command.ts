@@ -10,5 +10,8 @@ export default define<'command'>()
   .handle(async interaction => {
     const result = await leave(interaction.player);
 
-    await interaction.reply(result === 'home' ? '🏠 Музыка остановлена, бот вернулся в свой канал.' : '👋 Отключился.');
+    await interaction.reply({
+      content: result === 'home' ? '🏠 Музыка остановлена, бот вернулся в свой канал.' : '👋 Отключился.',
+      flags: ['Ephemeral'],
+    });
   });

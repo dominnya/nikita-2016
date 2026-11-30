@@ -26,7 +26,7 @@ function body(post: TablePost): { content?: string; embeds: EmbedBuilder[]; file
 export function interactionTable(interaction: ChatInputCommandInteraction): Table {
   return {
     open: post => interaction.editReply(body(post)),
-    follow: post => interaction.followUp(body(post)),
+    follow: post => interaction.followUp({ ...body(post), flags: ['Ephemeral'] }),
   };
 }
 

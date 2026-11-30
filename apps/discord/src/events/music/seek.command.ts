@@ -30,5 +30,5 @@ export default define<'command'>()
     }
 
     await interaction.player.seek(position);
-    await interaction.reply(`⏩ Перемотано на ${formatDuration(position)}.`);
+    await interaction.reply({ content: `⏩ Перемотано на ${formatDuration(position)}.`, flags: ['Ephemeral'] });
   });

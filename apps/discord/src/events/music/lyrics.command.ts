@@ -13,7 +13,7 @@ const MAX_LYRICS_LENGTH = 4000;
 export default define<'command'>()
   .guard([player, track])
   .handle(async interaction => {
-    await interaction.deferReply();
+    await interaction.deferReply({ flags: ['Ephemeral'] });
 
     // skipTrackSource: the YouTube video lyrics source fails on most tracks, YouTube Music / LRCLIB answer instead
     const lyrics = await interaction.player.getCurrentLyrics(true).catch(() => null);

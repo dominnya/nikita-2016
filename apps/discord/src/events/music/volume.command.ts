@@ -27,5 +27,5 @@ export default define<'command'>()
     }
 
     await interaction.player.setVolume(volume);
-    await interaction.reply(`${volume === 0 ? '🔇' : '🔊'} Громкость: ${volume}%`);
+    await interaction.reply({ content: `${volume === 0 ? '🔇' : '🔊'} Громкость: ${volume}%`, flags: ['Ephemeral'] });
   });

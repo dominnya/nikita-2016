@@ -11,5 +11,5 @@ export default define<'command'>()
     await interaction.player.stopPlaying(true, false);
     scheduleIdle(interaction.player);
 
-    await interaction.reply('⏹️ Остановлено, очередь очищена.');
+    await interaction.reply({ content: '⏹️ Остановлено, очередь очищена.', flags: ['Ephemeral'] });
   });

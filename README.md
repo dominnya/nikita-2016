@@ -15,6 +15,8 @@
 
 ## Команды
 
+Ответ на команду видит только тот, кто ее вызвал.
+
 ### Музыка
 
 `/play`, `/pause`, `/resume`, `/stop`, `/skip`, `/previous`, `/replay`, `/seek`, `/volume`, `/queue`, `/nowplaying`, `/shuffle`, `/remove`, `/move`, `/clear`, `/loop`, `/autoplay`, `/filter`, `/lyrics`, `/join`, `/leave`

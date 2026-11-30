@@ -28,5 +28,5 @@ export default define<'command'>()
     else await interaction.player.skip(Math.min(count, queued));
 
     const skipped = count > 1 && queued > 0 ? `${Math.min(count, queued)} тр.` : trackLink(interaction.track);
-    await interaction.reply(`⏭️ Пропущено: ${skipped}`);
+    await interaction.reply({ content: `⏭️ Пропущено: ${skipped}`, flags: ['Ephemeral'] });
   });

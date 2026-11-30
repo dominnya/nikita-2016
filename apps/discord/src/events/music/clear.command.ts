@@ -13,5 +13,5 @@ export default define<'command'>()
     }
 
     await interaction.player.queue.splice(0, count);
-    await interaction.reply(`🧹 Очередь очищена: ${count} треков.`);
+    await interaction.reply({ content: `🧹 Очередь очищена: ${count} треков.`, flags: ['Ephemeral'] });
   });

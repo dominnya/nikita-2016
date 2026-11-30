@@ -22,5 +22,5 @@ export default define<'command'>()
     // Without a track the session would never start: leave after the idle timeout
     if (!player.queue.current) scheduleIdle(player);
 
-    await interaction.reply(`✅ Подключился к <#${interaction.voiceChannelId}>.`);
+    await interaction.reply({ content: `✅ Подключился к <#${interaction.voiceChannelId}>.`, flags: ['Ephemeral'] });
   });

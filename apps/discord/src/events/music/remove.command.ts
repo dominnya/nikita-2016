@@ -28,5 +28,5 @@ export default define<'command'>()
     }
 
     await interaction.player.queue.remove(position - 1);
-    await interaction.reply(`🗑️ Убрано: ${trackLink(target)}`);
+    await interaction.reply({ content: `🗑️ Убрано: ${trackLink(target)}`, flags: ['Ephemeral'] });
   });

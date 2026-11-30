@@ -12,5 +12,5 @@ export default define<'command'>()
     }
 
     await interaction.player.seek(0);
-    await interaction.reply('🔄 Сначала.');
+    await interaction.reply({ content: '🔄 Сначала.', flags: ['Ephemeral'] });
   });

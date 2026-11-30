@@ -12,5 +12,5 @@ export default define<'command'>()
     }
 
     await interaction.player.pause();
-    await interaction.reply('⏸️ Пауза.');
+    await interaction.reply({ content: '⏸️ Пауза.', flags: ['Ephemeral'] });
   });

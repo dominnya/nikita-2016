@@ -33,7 +33,7 @@ export const room: Guard<{ readonly table: Table }, Interaction> = async (intera
   const playerRoom = interaction.guild ? await openRoom(interaction.guild, interaction.user) : null;
 
   if (!playerRoom || playerRoom.id === interaction.channelId) {
-    await interaction.deferReply();
+    await interaction.deferReply({ flags: ['Ephemeral'] });
     return Object.assign(interaction, { table: interactionTable(interaction) });
   }
 

@@ -38,5 +38,5 @@ export default define<'command'>()
 
     await queue.remove(from - 1);
     await queue.add(target, to - 1);
-    await interaction.reply(`↕️ ${trackLink(target)} теперь на позиции ${to}.`);
+    await interaction.reply({ content: `↕️ ${trackLink(target)} теперь на позиции ${to}.`, flags: ['Ephemeral'] });
   });

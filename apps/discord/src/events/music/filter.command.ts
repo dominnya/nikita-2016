@@ -22,7 +22,7 @@ export default define<'command'>()
   .handle(async interaction => {
     const preset = interaction.options.getString('эффект', true);
 
-    await interaction.deferReply();
+    await interaction.deferReply({ flags: ['Ephemeral'] });
     await applyPreset(interaction.player.filterManager, preset);
 
     await interaction.editReply(preset === 'off' ? '🎚️ Эффекты выключены.' : `🎚️ Эффект: ${FILTER_PRESETS[preset].label}.`);

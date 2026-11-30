@@ -18,5 +18,5 @@ export default define<'command'>()
     if (current) await interaction.player.queue.add(current, 0);
     await interaction.player.play({ clientTrack: previous });
 
-    await interaction.reply(`⏮️ Включаю: ${trackLink(previous)}`);
+    await interaction.reply({ content: `⏮️ Включаю: ${trackLink(previous)}`, flags: ['Ephemeral'] });
   });

@@ -11,5 +11,8 @@ export default define<'command'>()
     const enabled = !interaction.player.getData<boolean>(AUTOPLAY_KEY);
     interaction.player.setData(AUTOPLAY_KEY, enabled);
 
-    await interaction.reply(enabled ? '♾️ Автоплей включён: когда очередь кончится, включу похожее.' : '♾️ Автоплей выключен.');
+    await interaction.reply({
+      content: enabled ? '♾️ Автоплей включён: когда очередь кончится, включу похожее.' : '♾️ Автоплей выключен.',
+      flags: ['Ephemeral'],
+    });
   });

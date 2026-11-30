@@ -12,5 +12,5 @@ export default define<'command'>()
     }
 
     await interaction.player.queue.shuffle();
-    await interaction.reply(`🔀 Перемешано: ${interaction.player.queue.tracks.length} треков.`);
+    await interaction.reply({ content: `🔀 Перемешано: ${interaction.player.queue.tracks.length} треков.`, flags: ['Ephemeral'] });
   });

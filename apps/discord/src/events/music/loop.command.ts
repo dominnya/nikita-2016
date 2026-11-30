@@ -29,5 +29,5 @@ export default define<'command'>()
     const mode = interaction.options.getString('режим', true) as RepeatMode;
 
     await interaction.player.setRepeatMode(mode);
-    await interaction.reply(`🔁 Повтор: ${REPEAT_LABELS[mode]}.`);
+    await interaction.reply({ content: `🔁 Повтор: ${REPEAT_LABELS[mode]}.`, flags: ['Ephemeral'] });
   });
