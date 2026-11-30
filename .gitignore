@@ -1,0 +1,23 @@
+# Dependencies
+node_modules
+
+# Local env files
+.env
+.env.*
+!.env.example
+
+# Turbo
+.turbo
+
+# Build Outputs
+dist
+
+# Misc
+.DS_Store
+*.log
+*.pem
+
+# AI
+CLAUDE.md
+GEMINI.md
+.github/copilot-instructions.md

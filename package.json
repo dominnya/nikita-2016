@@ -1,0 +1,51 @@
+{
+  "name": "nikita-2016",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "start": "turbo run start",
+    "dev": "turbo run dev",
+    "lint": "eslint .",
+    "fmt": "prettier --write .",
+    "sql:up": "turbo run sql:up",
+    "types": "turbo run types",
+    "test": "turbo run test",
+    "prepare": "husky"
+  },
+  "dependencies": {
+    "turbo": "^2.8.10"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^20.4.1",
+    "@commitlint/config-conventional": "^20.4.1",
+    "@commitlint/types": "^20.4.0",
+    "@eslint/js": "^9.22.0",
+    "@types/bun": "^1.2.16",
+    "eslint": "^9.22.0",
+    "eslint-plugin-import": "^2.31.0",
+    "globals": "^16.0.0",
+    "husky": "^9.1.7",
+    "prettier": "^3.7.4",
+    "typescript": "^6",
+    "typescript-eslint": "^8.28.0"
+  },
+  "packageManager": "bun@1.4.2",
+  "workspaces": [
+    "apps/*"
+  ],
+  "prettier": {
+    "trailingComma": "es5",
+    "tabWidth": 2,
+    "semi": true,
+    "singleQuote": true,
+    "printWidth": 140,
+    "quoteProps": "consistent",
+    "bracketSpacing": true,
+    "bracketSameLine": true,
+    "arrowParens": "avoid"
+  },
+  "patchedDependencies": {
+    "@storona/discord.js@2.0.0": "patches/@storona%2Fdiscord.js@2.0.0.patch"
+  }
+}

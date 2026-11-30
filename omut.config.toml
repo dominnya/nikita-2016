@@ -1,0 +1,45 @@
+# omut - AI-powered conventional commit CLI
+# Docs: https://github.com/dominnya/omut
+
+# Commit message settings
+[commit]
+# Allowed conventional commit types
+# Supports globs: ["*"] = any type, ["feat*"] = starts with feat
+types = ["feat", "fix", "chore", "docs", "deps", "ci"]
+# Available scopes (empty = freeform)
+# Supports globs: ["*"] = any scope, ["api*"] = starts with api
+scopes = []
+# Require a scope for every commit
+scope_required = false
+# Show AI option first when choosing commit method
+ai_first = true
+
+# Branch naming conventions
+[branch]
+# Allowed branch prefixes (e.g. feat/*, fix/*)
+# Supports globs: ["*"] = any prefix, ["release*"] = starts with release
+allowed_prefixes = ["feat", "fix", "hotfix", "chore", "ci"]
+# "warn" or "block" on invalid branch names
+enforce = "warn"
+# Branches exempt from prefix checks
+# Supports globs: ["release/*", "main"] = all release branches + main
+exempt_branches = [
+  "main",
+  "master",
+  "develop",
+  "dev",
+  "staging",
+  "production",
+  "release",
+]
+
+# AI provider settings
+# Supported providers: claude, openai, gemini, codex, copilot
+[ai]
+provider = "claude"
+
+# Claude - uses `claude` CLI when available, falls back to HTTP API
+# Env: CLAUDE_API_KEY or ANTHROPIC_API_KEY
+[ai.claude]
+model = "claude-haiku-5"
+base_url = "https://api.anthropic.com"

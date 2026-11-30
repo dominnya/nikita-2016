@@ -1,0 +1,27 @@
+tags:
+  - name: Profile
+    description: Discord user profiles
+  - name: Voice
+    description: Voice activity and leaderboards
+  - name: Moderation
+    description: Automod cases recorded by the bot
+  - name: Casino
+    description: Play-money wallets and casino rounds
+  - name: General
+    description: General system information
+x-tagGroups:
+  - name: Profile
+    tags:
+      - Profile
+  - name: Activity
+    tags:
+      - Voice
+  - name: Safety
+    tags:
+      - Moderation
+  - name: Fun
+    tags:
+      - Casino
+  - name: System
+    tags:
+      - General

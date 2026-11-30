@@ -1,0 +1,120 @@
+services:
+  backend:
+    image: ${IMAGE_LATEST:-nikita-2016:latest}
+    restart: unless-stopped
+    working_dir: /app/apps/backend
+    command: ['bun', 'run', 'start']
+    ports:
+      - '127.0.0.1:${PORT:-1303}:1303'
+    env_file: .env
+    environment:
+      PORT: 1303
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: 5432
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test:
+        [
+          'CMD',
+          'bun',
+          '-e',
+          "fetch('http://localhost:1303' + (process.env.API_PREFIX ?? '/api/v1') + '/health').then(r => process.exit(r.ok ? 0 : 1), () => process.exit(1))",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+
+  discord:
+    image: ${IMAGE_LATEST:-nikita-2016:latest}
+    restart: unless-stopped
+    working_dir: /app/apps/discord
+    command: ['bun', 'run', 'start']
+    env_file: .env
+    environment:
+      # `-` (not `:-`): an empty API_PREFIX means "no prefix", same as `??` in the apps
+      SERVICE_URL: http://backend:1303${API_PREFIX-/api/v1}
+      LAVALINK_HOST: lavalink
+      LAVALINK_PORT: 2333
+      BOT_API_PORT: 1304
+    depends_on:
+      backend:
+        condition: service_healthy
+      lavalink:
+        condition: service_healthy
+    healthcheck:
+      test:
+        [
+          'CMD',
+          'bun',
+          '-e',
+          "fetch('http://localhost:1304' + (process.env.API_PREFIX ?? '/api/v1') + '/health').then(r => process.exit(r.ok ? 0 : 1), () => process.exit(1))",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+  # Watchdog: keeps the bot in VOICE_CHANNEL_ID (see docs/voice-keeper.md)
+  keeper:
+    image: ${IMAGE_LATEST:-nikita-2016:latest}
+    restart: unless-stopped
+    working_dir: /app/apps/keeper
+    command: ['bun', 'run', 'start']
+    environment:
+      BOT_TOKEN: ${BOT_TOKEN}
+      SERVICE_TOKEN: ${SERVICE_TOKEN}
+      VOICE_CHANNEL_ID: ${VOICE_CHANNEL_ID:-}
+      BOT_API_URL: http://discord:1304${API_PREFIX-/api/v1}
+      KEEPER_INTERVAL_MS: ${KEEPER_INTERVAL_MS:-15000}
+      KEEPER_MAX_BACKOFF_MS: ${KEEPER_MAX_BACKOFF_MS:-300000}
+    depends_on:
+      - discord
+
+  lavalink:
+    image: ${LAVALINK_IMAGE_LATEST:-nikita-2016:lavalink-latest}
+    # Local only: CI pushes the image and deploys run with --no-build
+    build:
+      context: .
+      dockerfile: lavalink.Dockerfile
+    restart: unless-stopped
+    ports:
+      - '127.0.0.1:${LAVALINK_PORT:-2333}:2333'
+    environment:
+      _JAVA_OPTIONS: -Xmx${LAVALINK_MEMORY:-1G}
+      LAVALINK_SERVER_PASSWORD: ${LAVALINK_PASSWORD}
+      YOUTUBE_OAUTH_ENABLED: ${YOUTUBE_OAUTH_ENABLED:-false}
+      YOUTUBE_REFRESH_TOKEN: ${YOUTUBE_REFRESH_TOKEN:-}
+      SPOTIFY_ENABLED: ${SPOTIFY_ENABLED:-false}
+      SPOTIFY_CLIENT_ID: ${SPOTIFY_CLIENT_ID:-}
+      SPOTIFY_CLIENT_SECRET: ${SPOTIFY_CLIENT_SECRET:-}
+      YANDEX_MUSIC_ENABLED: ${YANDEX_MUSIC_ENABLED:-false}
+      YANDEX_MUSIC_TOKEN: ${YANDEX_MUSIC_TOKEN:-}
+    healthcheck:
+      test: ['CMD-SHELL', 'curl -fsS -o /dev/null -H "Authorization: $${LAVALINK_SERVER_PASSWORD}" http://localhost:2333/version']
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    ports:
+      - '127.0.0.1:${POSTGRES_PORT:-5432}:5432'
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"']
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+volumes:
+  pgdata:

@@ -1,0 +1,27 @@
+{
+  "$schema": "https://turborepo.dev/schema.json",
+  "ui": "tui",
+  "envMode": "loose",
+  "tasks": {
+    "start": {
+      "cache": false,
+      "persistent": true
+    },
+    "dev": {
+      "dependsOn": ["openapi"],
+      "cache": false,
+      "persistent": true
+    },
+    "openapi": {
+      "dependsOn": ["^openapi"],
+      "outputs": ["dist/**"]
+    },
+    "types": {
+      "dependsOn": ["openapi"]
+    },
+    "test": {},
+    "sql:up": {
+      "cache": false
+    }
+  }
+}
