@@ -65,7 +65,7 @@ bun run dev
 
 Секреты GitHub: `DOCKERHUB_USERNAME`, `DOCKERHUB_TOKEN`, `SSH_HOST`, `SSH_PORT` (по умолчанию 22), `SSH_USER`, `SSH_PRIVATE_KEY_B64` (`base64 -w0 deploy_key`), `SSH_KNOWN_HOSTS` (`ssh-keyscan -p <port> <host>`), `DEPLOY_PATH` (папка с `.env` на сервере).
 
-На сервере нужен Docker с compose и `.env` в `DEPLOY_PATH` по образцу `.env.example`. Чтобы запускать compose руками, добавь туда `IMAGE_LATEST` и `LAVALINK_IMAGE_LATEST`. Lavalink ест около 1 ГБ памяти. Если YouTube начнет просить подтвердить, что ты не бот, поставь `YOUTUBE_OAUTH_ENABLED=true` и сохрани выданный refresh token в `YOUTUBE_REFRESH_TOKEN`.
+На сервере нужен Docker с compose и `.env` в `DEPLOY_PATH` по образцу `.env.example`. Чтобы запускать compose руками, добавь туда `IMAGE_LATEST` и `LAVALINK_IMAGE_LATEST`. Lavalink ест около 1 ГБ памяти. С серверных IP YouTube отвечает "This video requires login", поэтому там нужен вход: поставь `YOUTUBE_OAUTH_ENABLED=true`, подтверди код из логов Lavalink на google.com/device (лучше с запасного Google-аккаунта) и сохрани выданный refresh token в `YOUTUBE_REFRESH_TOKEN`.
 
 ---
 

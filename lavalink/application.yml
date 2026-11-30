@@ -47,12 +47,14 @@ plugins:
     allowSearch: true
     allowDirectVideoIds: true
     allowDirectPlaylistIds: true
+    # TV is the only client that plays with OAuth: datacenter IPs get "This video requires login" from the rest
     clients:
       - MUSIC
+      - TV
       - ANDROID_VR
       - WEB
       - WEBEMBEDDED
-    # Enable when YouTube starts answering "Sign in to confirm you're not a bot".
+    # Enable when YouTube starts answering "Sign in to confirm you're not a bot" or "This video requires login".
     # Without a refresh token the plugin logs a device code to authorize once, then logs the token to keep.
     oauth:
       enabled: ${YOUTUBE_OAUTH_ENABLED:false}
